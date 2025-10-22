@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - VoiceFlow</title>
+    <link rel="icon" type="image/png" href="icons/Logo.png">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" href="icons/logosvg.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fas fa-wave-square logo-icon"></i>
+                    <h1 class="logo-text">VoiceFlow</h1>
+                </div>
+            </div>
+        </header>
+
+        <!-- Auth Container -->
+        <main class="auth-container">
+            <div class="auth-box">
+                <!-- Login Form -->
+                <div class="auth-form" id="login-form">
+                    <div class="auth-header">
+                        <h2>Welcome Back!</h2>
+                        <p>Sign in to continue to VoiceFlow</p>
+                    </div>
+                    
+                    <form id="login-form-element">
+                        <div class="form-group">
+                            <label for="login-email">
+                                <i class="fas fa-envelope"></i>
+                                Email Address
+                            </label>
+                            <input 
+                                type="email" 
+                                id="login-email" 
+                                name="email" 
+                                required 
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password">
+                                <i class="fas fa-lock"></i>
+                                Password
+                            </label>
+                            <div class="password-input">
+                                <input 
+                                    type="password" 
+                                    id="login-password" 
+                                    name="password" 
+                                    required 
+                                    placeholder="Enter your password"
+                                    autocomplete="current-password"
+                                >
+                                <button type="button" class="toggle-password" data-target="login-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-footer">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="remember-me">
+                                <span>Remember me</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-large auth-submit">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Sign In
+                        </button>
+
+                        <div class="auth-divider">
+                            <span>Don't have an account?</span>
+                        </div>
+
+                        <button type="button" class="btn-outline btn-large" id="show-signup">
+                            Create Account
+                        </button>
+                    </form>
+
+                    <div class="auth-alert" id="login-alert" style="display: none;"></div>
+                </div>
+
+                <!-- Signup Form -->
+                <div class="auth-form" id="signup-form" style="display: none;">
+                    <div class="auth-header">
+                        <h2>Create Account</h2>
+                        <p>Join VoiceFlow today</p>
+                    </div>
+                    
+                    <form id="signup-form-element">
+                        <div class="form-group">
+                            <label for="signup-name">
+                                <i class="fas fa-user"></i>
+                                Full Name
+                            </label>
+                            <input 
+                                type="text" 
+                                id="signup-name" 
+                                name="name" 
+                                required 
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signup-email">
+                                <i class="fas fa-envelope"></i>
+                                Email Address
+                            </label>
+                            <input 
+                                type="email" 
+                                id="signup-email" 
+                                name="email" 
+                                required 
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signup-password">
+                                <i class="fas fa-lock"></i>
+                                Password
+                            </label>
+                            <div class="password-input">
+                                <input 
+                                    type="password" 
+                                    id="signup-password" 
+                                    name="password" 
+                                    required 
+                                    placeholder="Create a password"
+                                    autocomplete="new-password"
+                                    minlength="6"
+                                >
+                                <button type="button" class="toggle-password" data-target="signup-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <small class="password-hint">Minimum 6 characters</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signup-confirm-password">
+                                <i class="fas fa-lock"></i>
+                                Confirm Password
+                            </label>
+                            <div class="password-input">
+                                <input 
+                                    type="password" 
+                                    id="signup-confirm-password" 
+                                    name="confirmPassword" 
+                                    required 
+                                    placeholder="Confirm your password"
+                                    autocomplete="new-password"
+                                >
+                                <button type="button" class="toggle-password" data-target="signup-confirm-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-large auth-submit">
+                            <i class="fas fa-user-plus"></i>
+                            Create Account
+                        </button>
+
+                        <div class="auth-divider">
+                            <span>Already have an account?</span>
+                        </div>
+
+                        <button type="button" class="btn-outline btn-large" id="show-login">
+                            Sign In
+                        </button>
+                    </form>
+
+                    <div class="auth-alert" id="signup-alert" style="display: none;"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-bottom">
+                <p>&copy; 2025 VoiceFlow. All rights reserved.</p>
+                <p>Website designed and developed by <a href="https://www.linkedin.com/in/krishna040705/" target="_blank" rel="noopener noreferrer" class="developer-link">Keerti Krishna Sreenivas S</a></p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

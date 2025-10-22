@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation - VoiceFlow</title>
+    <link rel="icon" type="image/png" href="icons/Logo.png">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="manifest" href="manifest.webmanifest">
+    <!-- iOS PWA meta -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" href="icons/logosvg.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fas fa-wave-square logo-icon"></i>
+                    <h1 class="logo-text">VoiceFlow</h1>
+                </div>
+                <nav class="nav-menu">
+                    <a href="index.html" class="nav-link">Text-to-Speech</a>
+                    <div class="nav-link-wrapper">
+                        <a href="#" class="nav-link nav-disabled">Translation</a>
+                        <div class="nav-coming-soon-tooltip">Coming Soon!</div>
+                    </div>
+                    <div class="nav-link-wrapper">
+                        <a href="#" class="nav-link nav-disabled">Voices</a>
+                        <div class="nav-coming-soon-tooltip">Coming Soon!</div>
+                    </div>
+                    <a href="help.html" class="nav-link">Help</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="btn-outline">
+                        <i class="fas fa-user"></i>
+                        Sign In
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-content">
+                    <h2 class="hero-title">API Documentation</h2>
+                    <p class="hero-subtitle">Technologies and APIs powering VoiceFlow</p>
+                </div>
+            </section>
+
+            <!-- API Cards -->
+            <section class="controls-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-microphone-alt"></i> Web Speech API</h3>
+                        <span class="api-badge">Browser Native</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="api-description">
+                            <p><strong>Used for:</strong> Text-to-Speech conversion</p>
+                            <p class="api-detail">The Web Speech API enables speech synthesis (text-to-speech) directly in the browser without requiring external services. This is the core technology that powers VoiceFlow's speech generation.</p>
+                            
+                            <div class="api-features">
+                                <h4>Key Features:</h4>
+                                <ul>
+                                    <li>Native browser support (no external API calls)</li>
+                                    <li>Multiple voice options across languages</li>
+                                    <li>Real-time speech synthesis</li>
+                                    <li>Customizable rate, pitch, and volume</li>
+                                    <li>Pause, resume, and stop controls</li>
+                                </ul>
+                            </div>
+
+                            <div class="api-code">
+                                <h4>Implementation:</h4>
+                                <pre><code>// Initialize Speech Synthesis
+const synth = window.speechSynthesis;
+const utterance = new SpeechSynthesisUtterance(text);
+
+// Configure settings
+utterance.rate = 1.0;  // Speaking rate
+utterance.pitch = 1.0; // Voice pitch
+utterance.volume = 1.0; // Volume
+
+// Speak
+synth.speak(utterance);</code></pre>
+                            </div>
+
+                            <div class="api-link">
+                                <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API" target="_blank" rel="noopener noreferrer">
+                                    <i class="fas fa-external-link-alt"></i> MDN Documentation
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-wave-square"></i> Web Audio API</h3>
+                        <span class="api-badge">Browser Native</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="api-description">
+                            <p><strong>Used for:</strong> Audio visualization and processing</p>
+                            <p class="api-detail">The Web Audio API provides audio visualization capabilities, enabling the animated waveform display that shows real-time audio frequency data.</p>
+                            
+                            <div class="api-features">
+                                <h4>Key Features:</h4>
+                                <ul>
+                                    <li>Real-time audio analysis</li>
+                                    <li>Frequency data extraction</li>
+                                    <li>Audio visualization</li>
+                                    <li>Low-latency audio processing</li>
+                                </ul>
+                            </div>
+
+                            <div class="api-code">
+                                <h4>Implementation:</h4>
+                                <pre><code>// Create audio context and analyser
+const audioContext = new AudioContext();
+const analyser = audioContext.createAnalyser();
+analyser.fftSize = 64;
+
+// Get frequency data
+const dataArray = new Uint8Array(analyser.frequencyBinCount);
+analyser.getByteFrequencyData(dataArray);</code></pre>
+                            </div>
+
+                            <div class="api-link">
+                                <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API" target="_blank" rel="noopener noreferrer">
+                                    <i class="fas fa-external-link-alt"></i> MDN Documentation
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-mobile-alt"></i> Service Worker API</h3>
+                        <span class="api-badge">PWA</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="api-description">
+                            <p><strong>Used for:</strong> Progressive Web App functionality</p>
+                            <p class="api-detail">Service Workers enable offline functionality, caching, and app-like experience. This allows VoiceFlow to work without an internet connection after the initial load.</p>
+                            
+                            <div class="api-features">
+                                <h4>Key Features:</h4>
+                                <ul>
+                                    <li>Offline support</li>
+                                    <li>Asset caching</li>
+                                    <li>Background sync</li>
+                                    <li>Install to home screen</li>
+                                    <li>App-like experience</li>
+                                </ul>
+                            </div>
+
+                            <div class="api-code">
+                                <h4>Implementation:</h4>
+                                <pre><code>// Register Service Worker
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./service-worker.js')
+        .then(reg => console.log('SW registered'))
+        .catch(err => console.log('SW error:', err));
+}</code></pre>
+                            </div>
+
+                            <div class="api-link">
+                                <a href="https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API" target="_blank" rel="noopener noreferrer">
+                                    <i class="fas fa-external-link-alt"></i> MDN Documentation
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-code"></i> Additional Technologies</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="tech-grid">
+                            <div class="tech-item">
+                                <i class="fab fa-html5"></i>
+                                <h4>HTML5</h4>
+                                <p>Semantic markup and structure</p>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fab fa-css3-alt"></i>
+                                <h4>CSS3</h4>
+                                <p>Modern styling and animations</p>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fab fa-js-square"></i>
+                                <h4>JavaScript ES6+</h4>
+                                <p>Core application logic</p>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fas fa-font"></i>
+                                <h4>Google Fonts</h4>
+                                <p>Inter font family</p>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fab fa-font-awesome"></i>
+                                <h4>Font Awesome</h4>
+                                <p>Icon library</p>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fas fa-file-code"></i>
+                                <h4>Web Manifest</h4>
+                                <p>PWA configuration</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Back Button -->
+            <section class="action-section">
+                <a href="index.html" class="btn-primary btn-large">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to App
+                </a>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>VoiceFlow</h4>
+                    <p>Professional text-to-speech with authentic Indian language support</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Languages</h4>
+                    <div class="language-tags">
+                        <span class="language-tag">Hindi</span>
+                        <span class="language-tag">Telugu</span>
+                        <span class="language-tag">Tamil</span>
+                        <span class="language-tag">Bengali</span>
+                        <span class="language-tag">Marathi</span>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="help.html">Help Center</a>
+                    <a href="help.html">Contact Us</a>
+                    <a href="api-docs.html">API Documentation</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 VoiceFlow. All rights reserved.</p>
+                <p>Website designed and developed by <a href="https://www.linkedin.com/in/krishna040705/" target="_blank" rel="noopener noreferrer" class="developer-link">Keerti Krishna Sreenivas S</a></p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

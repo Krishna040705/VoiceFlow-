@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceFlow | Text-to-Speech & Translation</title>
+    <link rel="icon" type="image/png" href="icons/Logo.png">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="manifest" href="manifest.webmanifest">
+    <!-- iOS PWA meta -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" href="icons/logosvg.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fas fa-wave-square logo-icon"></i>
+                    <h1 class="logo-text">VoiceFlow</h1>
+                </div>
+                <nav class="nav-menu">
+                    <a href="#" class="nav-link active">Text-to-Speech</a>
+                    <div class="nav-link-wrapper">
+                        <a href="#" class="nav-link nav-disabled">Translation</a>
+                        <div class="nav-coming-soon-tooltip">Coming Soon!</div>
+                    </div>
+                    <div class="nav-link-wrapper">
+                        <a href="#" class="nav-link nav-disabled">Voices</a>
+                        <div class="nav-coming-soon-tooltip">Coming Soon!</div>
+                    </div>
+                    <div class="nav-link-wrapper">
+                        <a href="help.html" class="nav-link nav-disabled">Help</a>
+                        <!-- <div class="nav-coming-soon-tooltip">Coming Soon!</div> -->
+                    </div>
+                </nav>
+                <div class="header-actions">
+                    <a href="auth.html" class="btn-outline">
+                        <i class="fas fa-user"></i>
+                        Sign In
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-content">
+                    <h2 class="hero-title">Transform Text into Natural Speech</h2>
+                    <p class="hero-subtitle">Professional-grade text-to-speech with multilingual support and authentic Indian accents</p>
+                </div>
+            </section>
+
+            <!-- Controls Section -->
+            <section class="controls-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Text Input</h3>
+                        <div class="char-counter">
+                            <span id="char-count">0</span> characters
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <textarea 
+                            id="text-input" 
+                            class="text-area" 
+                            placeholder="Enter your text here or paste content to convert to speech..."
+                        ></textarea>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Voice & Language Settings</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="settings-grid">
+                            <div class="setting-group">
+                                <label for="source-language" class="setting-label">
+                                    <i class="fas fa-language"></i>
+                                    Source Language
+                                </label>
+                                <select id="source-language" class="setting-select">
+                                    <option value="en">English</option>
+                                    <option value="hi">Hindi</option>
+                                    <option value="te">Telugu</option>
+                                    <option value="ta">Tamil</option>
+                                    <option value="bn">Bengali</option>
+                                    <option value="mr">Marathi</option>
+                                    <option value="gu">Gujarati</option>
+                                    <option value="kn">Kannada</option>
+                                    <option value="ml">Malayalam</option>
+                                    <option value="pa">Punjabi</option>
+                                </select>
+                            </div>
+
+                            <div class="setting-group">
+                                <label for="voice-select" class="setting-label">
+                                    <i class="fas fa-microphone"></i>
+                                    Voice Selection
+                                </label>
+                                <select id="voice-select" class="setting-select">
+                                    <option value="">Loading voices...</option>
+                                </select>
+                            </div>
+
+                            <div class="setting-group">
+                                <label for="accent-select" class="setting-label">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Indian Accent
+                                </label>
+                                <select id="accent-select" class="setting-select">
+                                    <option value="neutral">Neutral Indian</option>
+                                    <option value="north">North Indian</option>
+                                    <option value="south">South Indian</option>
+                                    <option value="bengal">Bengali</option>
+                                    <option value="punjabi">Punjabi</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Audio Settings</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="slider-grid">
+                            <div class="slider-group">
+                                <label class="slider-label">
+                                    <span>Speaking Rate</span>
+                                    <span id="rate-value" class="slider-value">1.0x</span>
+                                </label>
+                                <input type="range" id="rate" class="slider" min="0.5" max="2" step="0.1" value="1">
+                                <div class="slider-markers">
+                                    <span>Slower</span>
+                                    <span>Faster</span>
+                                </div>
+                            </div>
+
+                            <div class="slider-group">
+                                <label class="slider-label">
+                                    <span>Voice Pitch</span>
+                                    <span id="pitch-value" class="slider-value">1.0</span>
+                                </label>
+                                <input type="range" id="pitch" class="slider" min="0.5" max="1.5" step="0.1" value="1">
+                                <div class="slider-markers">
+                                    <span>Deeper</span>
+                                    <span>Higher</span>
+                                </div>
+                            </div>
+
+                            <div class="slider-group">
+                                <label class="slider-label">
+                                    <span>Volume</span>
+                                    <span id="volume-value" class="slider-value">100%</span>
+                                </label>
+                                <input type="range" id="volume" class="slider" min="0" max="100" value="100">
+                                <div class="slider-markers">
+                                    <span>Quiet</span>
+                                    <span>Loud</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Section -->
+            <section class="action-section">
+                <div class="action-grid">
+                    <button id="speak-btn" class="btn-primary btn-large">
+                        <i class="fas fa-play-circle"></i>
+                        Speak Text
+                    </button>
+                    <div class="coming-soon-wrapper">
+                        <button id="translate-btn" class="btn-secondary btn-large btn-disabled">
+                            <i class="fas fa-exchange-alt"></i>
+                            Translate & Speak
+                        </button>
+                        <div class="coming-soon-tooltip">Coming Soon!</div>
+                    </div>
+                    <button id="pause-btn" class="btn-outline" disabled>
+                        <i class="fas fa-pause"></i>
+                        Pause
+                    </button>
+                    <button id="resume-btn" class="btn-outline" disabled>
+                        <i class="fas fa-play"></i>
+                        Resume
+                    </button>
+                    <button id="stop-btn" class="btn-outline" disabled>
+                        <i class="fas fa-stop"></i>
+                        Stop
+                    </button>
+                </div>
+            </section>
+
+            <!-- Output Section -->
+            <section class="output-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Audio Output</h3>
+                        <div class="status-indicator" id="status-indicator">
+                            <i class="fas fa-circle status-ready"></i>
+                            Ready
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="audio-player">
+                            <div class="waveform" id="waveform">
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                                <div class="wave-bar"></div>
+                            </div>
+                            <div class="audio-controls">
+                                <button class="audio-btn" id="play-audio" disabled>
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <div class="progress-container">
+                                    <div class="progress-bar" id="progress-bar">
+                                        <div class="progress-fill" id="progress-fill"></div>
+                                    </div>
+                                    <div class="time-display">
+                                        <span id="current-time">0:00</span> / 
+                                        <span id="total-time">0:00</span>
+                                    </div>
+                                </div>
+                                <button class="audio-btn" id="download-audio" disabled>
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Translation Preview -->
+            <section class="translation-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Translation Preview</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="translation-box" id="translation-preview">
+                            <p class="translation-placeholder">Translation will appear here...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>VoiceFlow</h4>
+                    <p>Professional text-to-speech with authentic Indian language support</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Languages</h4>
+                    <div class="language-tags">
+                        <span class="language-tag">Hindi</span>
+                        <span class="language-tag">Telugu</span>
+                        <span class="language-tag">Tamil</span>
+                        <span class="language-tag">Bengali</span>
+                        <span class="language-tag">Marathi</span>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="help.html">Help Center</a>
+                    <a href="help.html">Contact Us</a>
+                    <a href="api-docs.html">API Documentation</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 VoiceFlow. All rights reserved.</p>
+                <p>Website designed and developed by <a href="https://www.linkedin.com/in/krishna040705/" target="_blank" rel="noopener noreferrer" class="developer-link">Keerti Krishna Sreenivas S</a></p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="session-check.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

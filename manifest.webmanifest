@@ -1,0 +1,18 @@
+{
+  "name": "VoiceFlow",
+  "short_name": "VoiceFlow",
+  "description": "Text-to-Speech web app",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "icons/logosvg.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
